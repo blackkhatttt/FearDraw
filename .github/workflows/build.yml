@@ -1,0 +1,40 @@
+name: FearDraw - Validate and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f styles/main.css
+          test -f scripts/app.js
+          test -f scripts/lessons.js
+          test -f scripts/storage.js
+          test -f scripts/drawing.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/app.js
+          node --check scripts/lessons.js
+          node --check scripts/storage.js
+          node --check scripts/drawing.js
+      - name: Package web app
+        run: |
+          mkdir -p dist
+          cp -r index.html styles scripts dist/
+          cd dist && zip -r ../FearDraw-web-v0.1.0.zip .
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: FearDraw-web-v0.1.0
+          path: FearDraw-web-v0.1.0.zip
+          retention-days: 30
