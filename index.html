@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="FearDraw: aprende a dibujar criaturas, monstruos y terror analógico paso a paso.">
+  <title>FearDraw — Draw the Unknown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">F</span><span>FEAR<span class="brand-red">DRAW</span><small>DRAW THE UNKNOWN</small></span></a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-page="learn"><span>▤</span> Academia</button>
+        <button class="nav-item" data-page="studio"><span>✎</span> Estudio de dibujo</button>
+        <button class="nav-item" data-page="inspire"><span>◉</span> Inspiración</button>
+        <button class="nav-item" data-page="progress"><span>▥</span> Mi progreso</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="signal"><i></i> SISTEMA ESTABLE</div><small>FEARDRAW · v0.1.0</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><button class="mobile-brand" data-page="home">F<span>EAR</span>DRAW</button><div class="topbar-spacer"></div><div class="streak">✦ <b id="xp-total">0 XP</b></div><button class="avatar" aria-label="Perfil">FD</button></header>
+
+      <section class="page active" id="page-home">
+        <div class="eyebrow"><span class="live-dot"></span> TU ACADEMIA CREATIVA</div>
+        <div class="hero">
+          <div class="hero-copy"><p class="kicker">NO TODO LO QUE VES ES REAL</p><h1>Aprende a dibujar<br><em>lo desconocido.</em></h1><p class="muted">Domina las sombras, diseña criaturas y crea tus propias escenas de terror analógico. Un trazo a la vez.</p><button class="primary-btn" data-page="learn">Continuar aprendiendo <span>↗</span></button></div>
+          <div class="hero-art"><div class="scanline"></div><div class="art-label">ARCHIVO #001 · ENTIDAD</div><div class="entity-head"><div class="eye eye-left"></div><div class="eye eye-right"></div><div class="mouth"></div></div><div class="art-coordinates">SIGNAL LOST<br>UNKNOWN FORM</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">TU CAMINO</div><h2>Continúa tu entrenamiento</h2></div><button class="text-btn" data-page="learn">Ver academia ↗</button></div>
+        <div class="course-grid" id="home-courses"></div>
+        <div class="section-heading"><div><div class="eyebrow">PRÁCTICA LIBRE</div><h2>Tu próximo dibujo empieza aquí</h2></div></div>
+        <div class="studio-promo"><div><span class="pill">FEARDRAW STUDIO</span><h3>Convierte una idea<br>en algo inquietante.</h3><p class="muted">Abre el lienzo, experimenta con trazos y guarda tu creación.</p><button class="outline-btn" data-page="studio">Abrir lienzo ↗</button></div><div class="promo-sketch">✳</div></div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="eyebrow">BIBLIOTECA DE CONOCIMIENTO</div><h1 class="page-title">La Academia</h1><p class="muted page-intro">Lecciones diseñadas para llevarte desde las formas básicas hasta tus propias entidades.</p>
+        <div class="filter-row" id="lesson-filters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Fundamentos">Fundamentos</button><button class="filter" data-filter="Criaturas">Criaturas</button><button class="filter" data-filter="Terror analógico">Terror analógico</button><button class="filter" data-filter="Escenarios">Escenarios</button></div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="eyebrow">FEARDRAW STUDIO · LIENZO DIGITAL</div><h1 class="page-title">Estudio de dibujo</h1><p class="muted page-intro">Tu espacio para practicar. Los dibujos se guardan en este dispositivo.</p>
+        <div class="drawing-layout"><div class="canvas-wrap"><div class="canvas-top"><span>UNTITLED_SKETCH.FD</span><span class="canvas-status"><i></i> LISTO</span></div><canvas id="drawing-canvas" aria-label="Lienzo de dibujo"></canvas><div class="canvas-bottom"><span id="canvas-size">Lienzo táctil</span><span id="coords">MODO LIBRE</span></div></div>
+          <div class="tools-panel"><h3>Herramientas</h3><div class="tool-row"><button class="tool active" data-tool="pen">✎<small>Pincel</small></button><button class="tool" data-tool="eraser">▱<small>Borrador</small></button></div><label class="control-label" for="brush-size">Grosor <b id="size-value">5 px</b></label><input id="brush-size" type="range" min="1" max="40" value="5"><label class="control-label">Color</label><div class="swatches"><button class="swatch selected" data-color="#171719" style="--swatch:#171719"></button><button class="swatch" data-color="#eeeeea" style="--swatch:#eeeeea"></button><button class="swatch" data-color="#a62b35" style="--swatch:#a62b35"></button><button class="swatch" data-color="#65656b" style="--swatch:#65656b"></button><input type="color" id="custom-color" value="#171719" aria-label="Color personalizado"></div><div class="tool-actions"><button class="outline-btn small" id="undo-btn">↶ Deshacer</button><button class="outline-btn small" id="redo-btn">↷ Rehacer</button><button class="outline-btn small" id="clear-btn">Limpiar</button><button class="primary-btn full" id="save-drawing">Guardar dibujo ↓</button></div><p class="tiny-note">Consejo: empieza con formas grandes y construye los detalles poco a poco.</p></div></div>
+        <div class="saved-heading"><h2>Mis dibujos</h2><span class="muted" id="saved-count">0 guardados</span></div><div class="saved-grid" id="saved-drawings"></div>
+      </section>
+
+      <section class="page" id="page-inspire">
+        <div class="eyebrow">ARCHIVO VISUAL</div><h1 class="page-title">Sala de inspiración</h1><p class="muted page-intro">Estudia siluetas, contraste y composición. Observa cómo una forma sencilla puede sugerir una historia.</p>
+        <div class="inspire-grid">
+          <article class="inspire-card insp-one"><div class="inspire-figure">◌</div><span>ESTUDIO 001</span><h3>Siluetas desconocidas</h3><p>Reduce una criatura a su contorno. Si se reconoce en negro sólido, su diseño funciona.</p></article>
+          <article class="inspire-card insp-two"><div class="inspire-figure">◉</div><span>ESTUDIO 002</span><h3>Rostros y expresiones</h3><p>Prueba cambios sutiles en ojos, proporciones y simetría para crear expresiones extrañas.</p></article>
+          <article class="inspire-card insp-three"><div class="inspire-figure">⌁</div><span>ESTUDIO 003</span><h3>Interferencia analógica</h3><p>Usa ruido, desenfoque y cortes visuales como recursos de composición, no como sustitutos del dibujo.</p></article>
+          <article class="inspire-card insp-four"><div class="inspire-figure">▥</div><span>ESTUDIO 004</span><h3>Espacios inquietantes</h3><p>La perspectiva, el vacío y una fuente de luz clara pueden contar una historia sin personajes.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="eyebrow">REGISTRO DE APRENDIZAJE</div><h1 class="page-title">Mi progreso</h1><p class="muted page-intro">Cada práctica suma experiencia. Avanza a tu ritmo.</p>
+        <div class="stats-grid"><div class="stat-card"><span>EXPERIENCIA</span><b id="progress-xp">0 XP</b><small>Por lecciones completadas</small></div><div class="stat-card"><span>LECCIONES</span><b id="progress-lessons">0</b><small>Completadas</small></div><div class="stat-card"><span>DIBUJOS</span><b id="progress-drawings">0</b><small>Guardados en el dispositivo</small></div></div>
+        <div class="progress-box"><h3>Tu recorrido</h3><div class="progress-track"><div id="overall-progress"></div></div><p class="muted" id="progress-caption">Completa tu primera lección para comenzar.</p></div>
+        <h2 class="subheading">Lecciones completadas</h2><div id="completed-list" class="completed-list"><p class="muted">Todavía no has completado lecciones.</p></div>
+      </section>
+
+      <footer class="footer"><span>FEARDRAW © 2026</span><span>LEARN TO DRAW THE UNKNOWN</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="lesson-dialog" class="lesson-dialog"><button class="dialog-close" id="close-dialog" aria-label="Cerrar">×</button><div id="lesson-detail"></div></dialog>
+  <nav class="mobile-nav"><button class="active" data-page="home">⌂<small>Inicio</small></button><button data-page="learn">▤<small>Aprender</small></button><button data-page="studio">✎<small>Dibujar</small></button><button data-page="inspire">◉<small>Ideas</small></button><button data-page="progress">▥<small>Progreso</small></button></nav>
+  <script src="scripts/lessons.js"></script><script src="scripts/storage.js"></script><script src="scripts/drawing.js"></script><script src="scripts/app.js"></script>
+</body>
+</html>
